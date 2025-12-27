@@ -30,13 +30,13 @@ void SimplePendulum::draw(sf::RenderWindow& window)
     window.draw(trace);
 }
 
-std::vector<double> SimplePendulum::derivative(const std::vector<double>& s)
+std::vector<float> SimplePendulum::derivative(const std::vector<float>& s)
 {
-    double theta = s[0];
-    double omega = s[1];
+    float theta = s[0];
+    float omega = s[1];
 
-    double dTheta = omega;
-    double dOmega = -(g / (length/100.0)) * std::sin(theta);
+    float dTheta = omega;
+    float dOmega = -(g / (length/100.0)) * std::sin(theta);
 
     return {dTheta, dOmega};
 }

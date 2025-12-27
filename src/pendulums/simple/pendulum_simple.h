@@ -12,6 +12,6 @@ public:
     float mass;
 
 protected:
-    std::vector<double> derivative(const std::vector<double>& s) override;
+    std::vector<float> derivative(const std::vector<float>& s) override;
     sf::Vector2f getEndPosition() const override;
 };

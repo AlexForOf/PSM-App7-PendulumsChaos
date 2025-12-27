@@ -49,7 +49,7 @@ void Pendulum::setTrace(sf::VertexArray trace)
 {
     this->trace = trace;
 }
-void Pendulum::setState(std::vector<double> state)
+void Pendulum::setState(std::vector<float> state)
 {
     this->state = state;
 }
@@ -61,7 +61,7 @@ sf::VertexArray Pendulum::getTrace() const
 {
     return trace;
 }
-std::vector<double> Pendulum::getState() const
+std::vector<float> Pendulum::getState() const
 {
     return state;
 }

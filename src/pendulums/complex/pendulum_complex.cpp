@@ -50,24 +50,33 @@ sf::Vector2f ComplexPendulum::getEndPosition() const
     };
 }
 
-std::vector<double> ComplexPendulum::derivative(const std::vector<double> &s)
+std::vector<float> ComplexPendulum::derivative(const std::vector<float> &s)
 {
-    double t1 = s[0], w1 = s[1];
-    double t2 = s[2], w2 = s[3];
+    float t1 = s[0], w1 = s[1];
+    float t2 = s[2], w2 = s[3];
 
-    double l1 = L1 / 100.0; 
-    double l2 = L2 / 100.0;
+    float l1 = L1 / 100.0; 
+    float l2 = L2 / 100.0;
 
-    double dt = t1 - t2;
-    double den = 2*m1 + m2 - m2 * std::cos(2*t1 - 2*t2);
+    float dt = t1 - t2;
+    float den = 2*m1 + m2 - m2 * std::cos(2*t1 - 2*t2);
 
-    double num1 = -g * (2*m1 + m2) * std::sin(t1);
-    double num2 = -m2 * g * std::sin(t1 - 2*t2);
-    double num3 = -2 * std::sin(dt) * m2 * (w2*w2*l2 + w1*w1*l1 * std::cos(dt));
-    double a1 = (num1 + num2 + num3) / (l1 * den);
+    float num1 = -g * (2*m1 + m2) * std::sin(t1);
+    float num2 = -m2 * g * std::sin(t1 - 2*t2);
+    float num3 = -2 * std::sin(dt) * m2 * (w2*w2*l2 + w1*w1*l1 * std::cos(dt));
+    float a1 = (num1 + num2 + num3) / (l1 * den);
 
-    double num4 = 2 * std::sin(dt) * (w1*w1*l1 * (m1 + m2) + g * (m1 + m2) * std::cos(t1) + w2*w2*l2 * m2 * std::cos(dt));
-    double a2 = num4 / (l2 * den);
+    float num4 = 2 * std::sin(dt) * (w1*w1*l1 * (m1 + m2) + g * (m1 + m2) * std::cos(t1) + w2*w2*l2 * m2 * std::cos(dt));
+    float a2 = num4 / (l2 * den);
 
     return {w1, a1, w2, a2};
+}
+
+float ComplexPendulum::getMassSum(size_t j, size_t k, const std::vector<float>& masses) {
+    float sum = 0.0f;
+    size_t start = std::max(j, k);
+    for (size_t i = start; i < masses.size(); ++i) {
+        sum += masses[i];
+    }
+    return sum;
 }
