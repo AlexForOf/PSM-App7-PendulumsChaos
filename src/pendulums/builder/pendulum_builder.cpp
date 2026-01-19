@@ -45,20 +45,28 @@ Pendulum* PendulumBuilder::build() {
         p->reset(bobs[0].theta, 0.0);
         return p;
     }
-    else if (bobs.size() == 2) {
-        auto* p = new ComplexPendulum();
+    else
+    {
+        auto *p = new ComplexPendulum();
         p->setOrigin(origin);
-        p->L1 = bobs[0].length; 
-        p->m1 = bobs[0].mass;
-        p->L2 = bobs[1].length; 
-        p->m2 = bobs[1].mass;
-        
-        p->setState({bobs[0].theta, 0.0, bobs[1].theta, 0.0}); 
-        p->clearTrace();
+
+        std::vector<float> lengths;
+        std::vector<float> masses;
+        std::vector<float> initialStates;
+
+        for(const auto &bob : bobs)
+        {
+            lengths.push_back(bob.length);
+            masses.push_back(bob.mass);
+
+            initialStates.push_back(bob.theta);
+            initialStates.push_back(0.0f);
+        }
+
+        p->init(lengths, masses, initialStates);
+
         return p;
     }
-    
-    // else if (m_bobs.size() > 2) { return new NPendulum(m_origin, m_bobs); }
 
     return nullptr;
 }
